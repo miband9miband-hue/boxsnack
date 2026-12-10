@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Снек-бокс «Перемена» — Здоровые перекусы в школе № 1159</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #f0fdfa;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 90px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 28px 20px 36px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .school-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ccfbf1;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 15px;
+            color: #e2e8f0;
+            max-width: 560px;
+            margin: 0 auto 16px;
+        }
+
+        .sanpin-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fffbeb;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .tag.popular {
+            background: #fef3c7;
+            color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-top: 6px;
+            color: var(--text);
+        }
+
+        .kbzhu {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .ingredients {
+            list-style: none;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 18px;
+        }
+
+        .ingredients li {
+            padding: 3px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .ingredients li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-add:hover {
+            background: var(--primary-dark);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-light);
+            padding: 4px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+        }
+
+        .qty-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .qty-val {
+            font-weight: 700;
+            font-size: 15px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .order-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input, select, textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .cart-summary {
+            background: var(--primary-light);
+            border: 1px dashed var(--primary);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-submit:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .floating-bar {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 600px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 14px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+            z-index: 100;
+        }
+
+        .floating-bar.visible {
+            display: flex;
+        }
+
+        .floating-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 200;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .receipt-box {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: left;
+            white-space: pre-wrap;
+            margin: 14px 0;
+            border: 1px solid #cbd5e1;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-tg {
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .btn-copy {
+            background: #e2e8f0;
+            color: var(--text);
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="school-badge">ГБОУ «Московская международная школа» · 10 класс</div>
+    <h1>Снек-бокс «Перемена»</h1>
+    <p>Здоровые и сытные перекусы без очередей в буфете. Оформи предзаказ до 20:00 — забирай готовый бокс перед большой переменой!</p>
+    <div class="sanpin-pill">✓ Соответствует СанПиН 2.3/2.4.3590-20 · Без арахиса и консервантов</div>
+</header>
+
+<div class="container">
+    <div class="section-title">
+        <span>Меню боксов</span>
+        <span style="font-size: 13px; color: var(--muted); font-weight: 500;">Сборка в крафт-упаковке</span>
+    </div>
+
+    <div class="grid" id="products-grid"></div>
+
+    <div class="order-section" id="order-form-block">
+        <div class="section-title">Оформление предзаказа</div>
+
+        <div class="cart-summary" id="cart-summary">
+            Корзина пока пуста. Выберите хотя бы один бокс из меню выше.
+        </div>
+
+        <form id="order-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="student-name">Имя и фамилия *</label>
+                    <input type="text" id="student-name" placeholder="Например: Алексей Смирнов" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-class">Класс / Кабинет доставки *</label>
+                    <input type="text" id="student-class" placeholder="Например: 10 «А», каб. 304" required>
+                </div>
+                <div class="form-group">
+                    <label for="delivery-break">На какую перемену принести?</label>
+                    <select id="delivery-break">
+                        <option value="После 2-го урока (большая перемена)">После 2-го урока (большая перемена)</option>
+                        <option value="После 3-го урока (большая перемена)">После 3-го урока (большая перемена)</option>
+                        <option value="После 4-го урока">После 4-го урока</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 18px;">
+                <label for="allergies">Пищевые аллергии или пожелания (необязательно)</label>
+                <input type="text" id="allergies" placeholder="Например: без мёда / заменить грецкий орех на фундук">
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn" disabled>Оформить предзаказ в Telegram (@Lfdjlekxnjd)</button>
+        </form>
+    </div>
+</div>
+
+<div class="floating-bar" id="floating-bar">
+    <div>
+        <div style="font-size: 12px; color: #99f6e4;">Ваш выбор:</div>
+        <div style="font-weight: 700; font-size: 15px;" id="floating-info">0 боксов · 0 ₽</div>
+    </div>
+    <button class="floating-btn" onclick="document.getElementById('order-form-block').scrollIntoView({behavior: 'smooth'})">
+        Перейти к заказу ↓
+    </button>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+        <h2 style="color: var(--primary-dark); margin-bottom: 6px;">Заказ сформирован!</h2>
+        <p style="font-size: 14px; color: var(--muted);">Нажмите кнопку ниже, чтобы отправить готовый чек организатору <b>@Lfdjlekxnjd</b> в Telegram:</p>
+        <div class="receipt-box" id="receipt-text"></div>
+        <div class="modal-actions">
+            <a href="#" target="_blank" class="btn-tg" id="tg-link">Отправить заказ @Lfdjlekxnjd</a>
+            <button type="button" class="btn-copy" onclick="copyReceipt()">Скопировать текст заказа</button>
+            <button type="button" class="btn-copy" style="background: transparent; color: var(--muted);" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ORGANIZER_TG_USERNAME = "Lfdjlekxnjd";
+
+    const products = [
+        {
+            id: "light",
+            name: "Лайт",
+            tag: "Лёгкий перекус",
+            popular: false,
+            price: 100,
+            kbzhu: "280 ккал · Б: 7 г · Ж: 13 г · У: 34 г",
+            ingredients: [
+                "Злаковые цельнозерновые хлебцы (30 г)",
+                "Изюм и курага отборные (40 г)",
+                "Грецкий орех очищенный (20 г)",
+                "Крафт-бокс + влажная салфетка"
+            ]
+        },
+        {
+            id: "brain",
+            name: "Мозговой штурм",
+            tag: "Хит 10 класса",
+            popular: true,
+            price: 160,
+            kbzhu: "390 ккал · Б: 9 г · Ж: 21 г · У: 41 г",
+            ingredients: [
+                "Миндаль и кешью жареные (35 г)",
+                "Тёмный шоколад 70% (20 г)",
+                "Батончик-мюсли злаковый (30 г)",
+                "Сушёное манго без сахара (20 г)"
+            ]
+        },
+        {
+            id: "protein",
+            name: "Протеин Плюс",
+            tag: "Для спортсменов",
+            popular: false,
+            price: 180,
+            kbzhu: "410 ккал · Б: 18 г · Ж: 20 г · У: 38 г",
+            ingredients: [
+                "Протеиновый батончик без сахара (40 г)",
+                "Тыквенные семечки и фундук (40 г)",
+                "Натуральные яблочные чипсы (25 г)",
+                "Крафт-бокс + влажная салфетка"
+            ]
+        }
+    ];
+
+    const cart = {};
+
+    function renderProducts() {
+        const grid = document.getElementById("products-grid");
+        grid.innerHTML = products.map(p => {
+            const qty = cart[p.id] || 0;
+            const actionHtml = qty === 0
+                ? `<button class="btn-add" onclick="updateQty('${p.id}', 1)">+ В корзину</button>`
+                : `<div class="qty-controls">
+                        <button class="qty-btn" onclick="updateQty('${p.id}', -1)">−</button>
+                        <span class="qty-val">${qty}</span>
+                        <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
+                   </div>`;
+
+            return `
+                <div class="card">
+                    <div>
+                        <div class="card-header">
+                            <span class="tag ${p.popular ? 'popular' : ''}">${p.tag}</span>
+                        </div>
+                        <h3>Снек-бокс «${p.name}»</h3>
+                        <div class="kbzhu">${p.kbzhu}</div>
+                        <ul class="ingredients">
+                            ${p.ingredients.map(i => `<li>${i}</li>`).join("")}
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price">${p.price} ₽</div>
+                        ${actionHtml}
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function updateQty(id, delta) {
+        cart[id] = (cart[id] || 0) + delta;
+        if (cart[id] <= 0) delete cart[id];
+        renderProducts();
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const summaryEl = document.getElementById("cart-summary");
+        const submitBtn = document.getElementById("submit-btn");
+        const floatingBar = document.getElementById("floating-bar");
+        const floatingInfo = document.getElementById("floating-info");
+
+        let totalCount = 0;
+        let totalPrice = 0;
+        const lines = [];
+
+        products.forEach(p => {
+            const qty = cart[p.id] || 0;
+            if (qty > 0) {
+                totalCount += qty;
+                totalPrice += qty * p.price;
+                lines.push(`• Снек-бокс «${p.name}» × ${qty} шт. = ${qty * p.price} ₽`);
+            }
+        });
+
+        if (totalCount === 0) {
+            summaryEl.innerHTML = "Корзина пока пуста. Выберите хотя бы один бокс из меню выше.";
+            submitBtn.disabled = true;
+            floatingBar.classList.remove("visible");
+        } else {
+            summaryEl.innerHTML = `<strong>Ваш заказ:</strong><br>${lines.join("<br>")}<br><br><strong>Итого к оплате (себестоимость теста): ${totalPrice} ₽</strong>`;
+            submitBtn.disabled = false;
+            floatingBar.classList.add("visible");
+            floatingInfo.textContent = `${totalCount} шт. · ${totalPrice} ₽`;
+        }
+    }
+
+    document.getElementById("order-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("student-name").value.trim();
+        const studentClass = document.getElementById("student-class").value.trim();
+        const brk = document.getElementById("delivery-break").value;
+        const allergies = document.getElementById("allergies").value.trim() || "нет";
+
+        let totalPrice = 0;
+        const itemsText = [];
+        products.forEach(p => {
+            const qty = cart[p.id] || 0;
+            if (qty > 0) {
+                totalPrice += qty * p.price;
+                itemsText.push(`- «${p.name}» (${qty} шт.) — ${qty * p.price} ₽`);
+            }
+        });
+
+        const receipt = [
+            "📦 НОВЫЙ ПРЕДЗАКАЗ: Снек-бокс «Перемена»",
+            `👤 Ученик: ${name}`,
+            `🏫 Класс / Кабинет: ${studentClass}`,
+            `⏰ Перемена: ${brk}`,
+            `⚠️ Аллергии/пожелания: ${allergies}`,
+            "",
+            "Состав заказа:",
+            ...itemsText,
+            `💰 Итого: ${totalPrice} ₽`
+        ].join("\n");
+
+        document.getElementById("receipt-text").textContent = receipt;
+
+        const encodedText = encodeURIComponent(receipt);
+        const tgUrl = `https://t.me/${ORGANIZER_TG_USERNAME}?text=${encodedText}`;
+        document.getElementById("tg-link").href = tgUrl;
+
+        document.getElementById("modal-overlay").classList.add("open");
+    });
+
+    function copyReceipt() {
+        const text = document.getElementById("receipt-text").textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Текст заказа скопирован! Теперь вставьте его в сообщение @Lfdjlekxnjd.");
+        });
+    }
+
+    function closeModal() {
+        document.getElementById("modal-overlay").classList.remove("open");
+    }
+
+    renderProducts();
+</script>
+
+</body>
+</html>
